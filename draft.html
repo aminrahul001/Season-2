@@ -275,7 +275,7 @@
   *::-webkit-scrollbar-thumb:hover{background:#FFD84D;}
 </style>
 <script src="regulations.js"></script>
-<script>if(/[?&]embed=1/.test(location.search)){var st=document.createElement('style');st.textContent='.site-nav,.league-subnav{display:none!important}body{padding-top:0!important}';document.head.appendChild(st);}</script>
+<script>if(/[?&]embed=1/.test(location.search)){var st=document.createElement('style');st.textContent='.site-nav,.league-subnav{display:none!important}body{padding-top:0!important}.recap-board-wrap,.board-scroll{overflow:auto!important;max-height:calc(100vh - 150px)}main{padding-bottom:12px!important}';document.head.appendChild(st);}</script>
 </head>
 <body>
 
@@ -421,7 +421,7 @@
     }
     return liveMetaPromise;
   }
-  const onSnapshot = (ref, cb, errCb) => ARCHIVED ? _onSnapshot(ref, snap => { ensureLiveMeta().then(() => cb(snap)); }, errCb) : _onSnapshot(ref, cb, errCb);
+  const onSnapshot = (ref, cb, errCb) => ARCHIVED ? _onSnapshot(ref, snap => { ensureLiveMeta().then(() => cb(snap)).catch(err => { console.error(err); const c = document.getElementById('content') || document.querySelector('main'); if(c) c.innerHTML = '<div class="state-msg error">Could not display this archived season: ' + String(err && err.message || err).replace(/</g,'&lt;') + '</div>'; }); }, errCb) : _onSnapshot(ref, cb, errCb);
   const asViewed = d => { applyLeagueRegulation(d); return ARCHIVED ? Object.assign({}, liveMeta || {}, d, { commissionerUid: '__archived__', __archived: true }) : d; };
   if(ARCHIVED && !/[?&]embed=1/.test(location.search)){
     const bar = document.createElement('div');

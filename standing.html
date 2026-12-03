@@ -509,7 +509,7 @@
     }
     return liveMetaPromise;
   }
-  const onSnapshot = (ref, cb, errCb) => ARCHIVED ? _onSnapshot(ref, snap => { ensureLiveMeta().then(() => cb(snap)); }, errCb) : _onSnapshot(ref, cb, errCb);
+  const onSnapshot = (ref, cb, errCb) => ARCHIVED ? _onSnapshot(ref, snap => { ensureLiveMeta().then(() => cb(snap)).catch(err => { console.error(err); const c = document.getElementById('content') || document.querySelector('main'); if(c) c.innerHTML = '<div class="state-msg error">Could not display this archived season: ' + String(err && err.message || err).replace(/</g,'&lt;') + '</div>'; }); }, errCb) : _onSnapshot(ref, cb, errCb);
   const asViewed = d => ARCHIVED ? Object.assign({}, liveMeta || {}, d, { commissionerUid: '__archived__', __archived: true }) : d;
   if(ARCHIVED && !/[?&]embed=1/.test(location.search)){
     const bar = document.createElement('div');
